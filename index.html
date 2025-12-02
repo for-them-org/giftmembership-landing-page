@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Give the Gift of Queer Media - Autostraddle Insider</title>
+    <meta name="description" content="Gift an annual subscription to The Autostraddle Insider. 3+ magazines delivered to their door, plus 30% off products and exclusive content.">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto Mono', monospace;
+            line-height: 1.6;
+            color: #000000;
+            background-color: #FFFFFF;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: #BABA00;
+            padding: 5px 0;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        .header img {
+            height: 15px;
+            width: auto;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 50px 0 30px;
+            text-align: center;
+        }
+
+        .hero .gift-badge {
+            display: inline-block;
+            background: #DE0100;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 0.05em;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.1;
+        }
+
+        .hero h1 .highlight {
+            color: #DE0100;
+        }
+
+        .hero .subtitle {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 30px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-cta {
+            background: #BABA00;
+            color: #000000;
+            padding: 14px 28px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 25px;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(186, 186, 0, 0.3);
+            margin-bottom: 15px;
+        }
+
+        .hero-cta:hover {
+            background: #DE0100;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(222, 1, 0, 0.4);
+        }
+
+        .hero-stats {
+            color: #666;
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+
+        /* Magazine Image */
+        .magazine-showcase {
+            padding: 20px 0 50px;
+            text-align: center;
+        }
+
+        .magazine-image {
+            max-width: 600px;
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        /* What's Included */
+        .whats-included {
+            padding: 50px 0;
+            background: #f8f8f8;
+        }
+
+        .whats-included h2 {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            border-color: #BABA00;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .benefit-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .benefit-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .benefit-card p {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        /* Gift Card Section */
+        .gift-section {
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .gift-section h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .gift-section .section-subtitle {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 35px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .gift-card {
+            background: #BABA00;
+            border-radius: 20px;
+            padding: 40px 30px;
+            max-width: 420px;
+            margin: 0 auto;
+            box-shadow: 0 20px 60px rgba(186, 186, 0, 0.3);
+        }
+
+        .gift-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .gift-card .price {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .gift-card .billing-period {
+            font-size: 1rem;
+            margin-bottom: 25px;
+            opacity: 0.8;
+        }
+
+        .gift-card .features-summary {
+            text-align: left;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+        }
+
+        .gift-card .features-summary li {
+            padding: 5px 0;
+            padding-left: 25px;
+            position: relative;
+            list-style: none;
+        }
+
+        .gift-card .features-summary li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #DE0100;
+            font-weight: bold;
+        }
+
+        .gift-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: #000000;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .gift-btn:hover {
+            background: #333;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 50px 0;
+            background: #f8f8f8;
+        }
+
+        .about-content {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-section h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .about-section p {
+            font-size: 0.95rem;
+            color: #444;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 50px 0;
+            background: white;
+        }
+
+        .products-section h2 {
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .products-section .section-subtitle {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 35px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .product-card {
+            background: #f8f8f8;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            background: #e0e0e0;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-info h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .product-info .product-price {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .product-info .member-price {
+            color: #DE0100;
+            font-weight: 700;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            background: #0069E4;
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .final-cta .subtitle {
+            font-size: 1rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .final-cta-btn {
+            background: white;
+            color: #0069E4;
+            padding: 15px 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 25px;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .final-cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .final-cta .terms {
+            margin-top: 12px;
+            font-size: 0.75rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .gift-card {
+                padding: 30px 20px;
+            }
+
+            .gift-card .price {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <img src="FT x AS Black.png" alt="FT x AS Logo">
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="gift-badge">PERFECT HOLIDAY GIFT</div>
+            <h1>Give the Gift of <span class="highlight">Queer Media</span></h1>
+            <a href="https://forthem.com/cart/clear?return_to=%2Fcart%2Fadd%3Fitems%5B0%5D%5Bid%5D%3D55945929031846%26items%5B0%5D%5Bquantity%5D%3D1%26return_to%3D%2Fcheckout" class="hero-cta" onclick="if(typeof posthog !== 'undefined') posthog.capture('hero_cta_clicked', {position: 'hero', product: 'gift-subscription'}); if(typeof gtag !== 'undefined') gtag('event', 'gift_signup_intent', {currency: 'USD', value: 98.00, product: 'gift-subscription', button_location: 'hero', source_page: 'giftmembership_landing'});">Gift a Subscription - $98</a>
+            <p class="hero-stats">1 year annual subscription</p>
+        </div>
+    </section>
+
+    <!-- Magazine Showcase -->
+    <section class="magazine-showcase">
+        <div class="container">
+            <img src="zine photo compressed.jpg" alt="The Autostraddle Insider magazines featuring Queer Fight Clubs and Heavenly Bodies content" class="magazine-image">
+        </div>
+    </section>
+
+    <!-- What's Included -->
+    <section class="whats-included">
+        <div class="container">
+            <h2>Your Gift Provides</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">📬</div>
+                    <h3>3+ Magazines Per Year</h3>
+                    <p>Gorgeous full-color print magazines delivered to their door every 3-4 months</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🏷️</div>
+                    <h3>30% Off All Products</h3>
+                    <p>Member discount on the entire For Them collection of queer goods</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">✨</div>
+                    <h3>Exclusive Content</h3>
+                    <p>Ad-free reading and members-only articles on Autostraddle.com</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎉</div>
+                    <h3>Member Events</h3>
+                    <p>Exclusive invites to virtual and IRL community gatherings</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gift Card Section -->
+    <section class="gift-section">
+        <div class="container">
+            <h2>The Perfect Gift for Your Favorite Queer</h2>
+            <p class="section-subtitle">A piece of physical queer media that builds on a long legacy of LGBTQ+ magazines</p>
+
+            <div class="gift-card">
+                <h3>Annual Gift Subscription</h3>
+                <div class="price">$98</div>
+                <div class="billing-period">one-time payment</div>
+                <ul class="features-summary">
+                    <li>3+ magazines delivered to their door</li>
+                    <li>30% off all For Them products</li>
+                    <li>Ad-free content on Autostraddle.com</li>
+                    <li>Invites to member events</li>
+                </ul>
+                <a href="https://forthem.com/cart/clear?return_to=%2Fcart%2Fadd%3Fitems%5B0%5D%5Bid%5D%3D55945929031846%26items%5B0%5D%5Bquantity%5D%3D1%26return_to%3D%2Fcheckout" class="gift-btn" onclick="if(typeof posthog !== 'undefined') posthog.capture('gift_button_clicked', {position: 'gift-card', product: 'gift-subscription'}); if(typeof gtag !== 'undefined') gtag('event', 'gift_signup_intent', {currency: 'USD', value: 98.00, product: 'gift-subscription', button_location: 'gift_card', source_page: 'giftmembership_landing'});">Give This Gift</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About the Magazine -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <h2>About The Autostraddle Insider</h2>
+                <p>Our printed magazines are full of queer essays, reported features, photography, horoscopes, puzzles, and more. It's a full-color magazine made by and for the community, full of the hottest queer stories of today.</p>
+                <p>You're not just giving a magazine — you're giving a piece of queer history and supporting independent LGBTQ+ media.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="container">
+            <h2>Add Something Special</h2>
+            <p class="section-subtitle">Send a surprise with their magazine - here's some of our favorites</p>
+
+            <div class="products-grid">
+                <a href="https://forthem.com/collections/accessories-1/products/for-them-navy-bandana" class="product-card" onclick="if(typeof posthog !== 'undefined') posthog.capture('product_clicked', {product: 'navy-bandana', position: 'products-grid'}); if(typeof gtag !== 'undefined') gtag('event', 'product_click', {product_category: 'accessories', product_name: 'navy-bandana', source_page: 'giftmembership_landing'});">
+                    <img src="https://cdn.shopify.com/s/files/1/0575/1154/2950/files/IMG_5031.jpg?v=1752792886" class="product-image" alt="For Them Navy Bandana">
+                    <div class="product-info">
+                        <h4>For Them Navy Bandana</h4>
+                        <p class="product-price">$19</p>
+                    </div>
+                </a>
+                <a href="https://forthem.com/collections/accessories-1/products/clack-fan-forthem" class="product-card" onclick="if(typeof posthog !== 'undefined') posthog.capture('product_clicked', {product: 'clack-fan', position: 'products-grid'}); if(typeof gtag !== 'undefined') gtag('event', 'product_click', {product_category: 'accessories', product_name: 'clack-fan', source_page: 'giftmembership_landing'});">
+                    <img src="https://cdn.shopify.com/s/files/1/0575/1154/2950/files/IMG_5069.jpg?v=1753235290" class="product-image" alt="FOR THEM Clack Fan">
+                    <div class="product-info">
+                        <h4>FOR THEM Clack Fan</h4>
+                        <p class="product-price">$15</p>
+                    </div>
+                </a>
+                <a href="https://forthem.com/collections/accessories-1/products/sticker-pack" class="product-card" onclick="if(typeof posthog !== 'undefined') posthog.capture('product_clicked', {product: 'sticker-pack', position: 'products-grid'}); if(typeof gtag !== 'undefined') gtag('event', 'product_click', {product_category: 'accessories', product_name: 'sticker-pack', source_page: 'giftmembership_landing'});">
+                    <img src="https://cdn.shopify.com/s/files/1/0575/1154/2950/files/IMG_5911.jpg?v=1755623475" class="product-image" alt="Very Gay Sticker Pack">
+                    <div class="product-info">
+                        <h4>Very Gay Sticker Pack</h4>
+                        <p class="product-price">$15</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>Give the Gift of Queer Joy</h2>
+            <p class="subtitle">A year of magazines, discounts, and community — all for $98</p>
+            <a href="https://forthem.com/cart/clear?return_to=%2Fcart%2Fadd%3Fitems%5B0%5D%5Bid%5D%3D55945929031846%26items%5B0%5D%5Bquantity%5D%3D1%26return_to%3D%2Fcheckout" class="final-cta-btn" onclick="if(typeof posthog !== 'undefined') posthog.capture('final_cta_clicked', {position: 'footer', product: 'gift-subscription'}); if(typeof gtag !== 'undefined') gtag('event', 'gift_signup_intent', {currency: 'USD', value: 98.00, product: 'gift-subscription', button_location: 'footer', source_page: 'giftmembership_landing'});">Gift a Subscription Now</a>
+            <p class="terms">Digital gift card delivery</p>
+        </div>
+    </section>
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZNG8312HSQ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-ZNG8312HSQ');
+    </script>
+
+    <!-- PostHog Analytics -->
+    <script>
+        !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]);var n=t;if("undefined"!=typeof e)n=t[e]=function(){n.q.push(arguments)};else for(var p=["capture","register","register_once","unregister","identify","alias","track","ready","set_config","get_config","get_property","get_session_id","get_distinct_id","save_personas","set_personas","get_personas","get_session_replay_url","reset","group","onFeatureFlags","reloadFeatureFlags","get_flags","is_feature_enabled","override_digital_token"],r=0;r<p.length;r++)g(n,p[r]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+        posthog.init('phc_aZFN69FhB54tFgJg4oAgPm9NNUkJlKvkA5JK652yNwk', {
+            api_host: 'https://us.i.posthog.com',
+            person_profiles: 'identified_only'
+        });
+
+        // Track page view
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof posthog !== 'undefined') {
+                posthog.capture('landing_page_viewed', {
+                    page: 'giftmembership-landing',
+                    referrer: document.referrer || 'direct'
+                });
+            }
+        });
+    </script>
+</body>
+</html>
