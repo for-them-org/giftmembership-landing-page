@@ -184,6 +184,24 @@
         .final .plans { margin-top: 0; }
         .final .plan-note { text-align: center; }
 
+        /* ---------- Back-issue pop-up (same pop-up as the magazine page) ---------- */
+        .upsell-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 60; display: none; align-items: center; justify-content: center; padding: 1.25rem; }
+        .upsell-overlay.open { display: flex; }
+        .upsell { background: var(--bg); border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); max-width: 460px; width: 100%; padding: 1.6rem 1.5rem 1.5rem; position: relative; transform: rotate(-0.5deg); }
+        .upsell .kicker { font-size: 0.68rem; color: var(--pop); margin-bottom: 0.6rem; }
+        .upsell h3 { font-family: 'Anton', sans-serif; font-weight: 400; font-size: clamp(1.3rem, 4.8vw, 1.7rem); line-height: 1.05; text-transform: uppercase; margin-bottom: 0.8rem; text-wrap: balance; }
+        .upsell p { font-size: 1.08rem; line-height: 1.45; color: var(--muted); margin-bottom: 1.2rem; }
+        .upsell .upsell-cta { display: block; text-align: center; background: var(--ink); color: white; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.85rem 1.2rem; border-radius: 999px; text-decoration: none; margin-bottom: 0.9rem; }
+        .upsell .upsell-cta:hover { background: var(--pop); }
+        .upsell .upsell-no { display: block; text-align: center; font-size: 0.78rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+        .upsell .upsell-close { position: absolute; top: 0.4rem; right: 0.7rem; background: none; border: none; font-size: 1.3rem; line-height: 1; cursor: pointer; color: var(--ink); }
+        .stack { display: flex; justify-content: center; align-items: flex-end; margin: 0.4rem 0 1.1rem; padding: 0.6rem 0 0; }
+        .stack img { height: 124px; width: auto; margin: 0 -0.45rem; box-shadow: 0 6px 10px rgba(0,0,0,0.25); position: relative; }
+        .stack img:nth-child(1) { transform: rotate(-6deg) translateY(4px); z-index: 1; }
+        .stack img:nth-child(2) { transform: rotate(-1deg) translateY(-3px); z-index: 2; }
+        .stack img:nth-child(3) { transform: rotate(5deg) translateY(3px); z-index: 3; }
+        @media (max-width: 420px) { .stack img { height: 104px; } }
+
         /* ---------- Sticky + footer ---------- */
         .sticky-cta { position: fixed; bottom: 0; left: 0; right: 0; background: var(--ink); color: var(--bg); padding: 0.9rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; z-index: 50; box-shadow: 0 -8px 24px rgba(0,0,0,0.15); }
         .sticky-cta > div { min-width: 0; }
@@ -198,7 +216,7 @@
            buttons and the plan card stay Roboto Mono. Roboto Condensed stands in
            where Arial Narrow is not installed (most phones). */
         .pitch .lede, .plan-note, .steps p, .inside .sub, .inside-flow figcaption p,
-        .review p:not([class]), details p {
+        .review p:not([class]), details p, .upsell p:not([class]) {
             font-family: 'Arial Narrow', 'Roboto Condensed', Arial, sans-serif;
             letter-spacing: 0;
         }
@@ -229,7 +247,7 @@
                         <span class="plan-tag">Free sticker pack</span>
                         <span class="plan-head">
                             <span class="plan-name">Gift a<br>subscription</span>
-                            <span class="plan-price">$115 <small><s>$170 value</s> · paid once</small></span>
+                            <span class="plan-price">$115 <small><s>$170 value</s></small></span>
                         </span>
                         <ul class="plan-perks">
                             <li>4 print issues in one year*</li>
@@ -394,7 +412,7 @@
                     <span class="plan-tag">Free sticker pack</span>
                     <span class="plan-head">
                         <span class="plan-name">Gift a<br>subscription</span>
-                        <span class="plan-price">$115 <small><s>$170 value</s> · paid once</small></span>
+                        <span class="plan-price">$115 <small><s>$170 value</s></small></span>
                     </span>
                     <ul class="plan-perks">
                         <li>4 print issues in one year*</li>
@@ -414,9 +432,25 @@
 <div class="sticky-cta">
     <div>
         <div class="sticky-price">$115</div>
-        <div class="sticky-sub">A year of print · paid once</div>
+        <div class="sticky-sub">A year of print, gifted</div>
     </div>
     <a class="sticky-btn" href="#" data-cta="sticky-gift" data-plan="gift">Gift it →</a>
+</div>
+
+<div class="upsell-overlay" id="upsell-gift" role="dialog" aria-modal="true" aria-labelledby="upsell-gift-title">
+    <div class="upsell">
+        <button class="upsell-close" type="button" aria-label="Close">×</button>
+        <p class="kicker">Make it a bigger gift</p>
+        <h3 id="upsell-gift-title">Add three back issues to their gift.</h3>
+        <div class="stack" aria-hidden="true">
+            <img src="cover-00.webp" alt="">
+            <img src="cover-01.webp" alt="">
+            <img src="cover-03.webp" alt="">
+        </div>
+        <p>They get four magazines and stickers to start, then the rest of their year shipped free every quarter.</p>
+        <a class="upsell-cta" href="#" data-cta="upsell-to-giftbundle" data-plan="giftbundle" data-upsell-continue="1">Add all three +$90 →</a>
+        <a class="upsell-no" href="#" data-cta="upsell-gift-continue" data-plan="gift" data-upsell-continue="1">Just the subscription, $115</a>
+    </div>
 </div>
 
 <footer>
@@ -431,9 +465,17 @@
     // (saved on the order as recipient_email / gift_date / gift_message); the daily
     // gift job then emails the recipient their code on that date.
     var PAGE = 'gift_lp';
-    var IDS = { gift: '55945929031846' };          // GIFT A SUBSCRIPTION, $115 (product 15174733988006)
+    var IDS = {
+        gift: '55945929031846',           // GIFT A SUBSCRIPTION, $115 (product 15174733988006)
+        issue00: '46416228581542',        // back issues, $30 each (no member price: the buyer is not the member)
+        issue01: '46548050673830',
+        issue03: '56688275914918'
+    };
+    // Back-issue pop-up: sweep this list when an issue sells out or a new one launches
+    // (see memory `back-issue-bundle-surfaces`). The price in the pop-up button is typed by hand.
     var PLANS = {
-        gift: { items: [[IDS.gift]], value: 115, names: ['Gift a Subscription'] }
+        gift:       { items: [[IDS.gift]], value: 115, names: ['Gift a Subscription'] },
+        giftbundle: { items: [[IDS.gift], [IDS.issue00], [IDS.issue01], [IDS.issue03]], value: 205, names: ['Gift a Subscription', 'Autostraddle Print Issue #00', 'Autostraddle Print Issue #01', 'Autostraddle Print Issue #03'] }
     };
     function cartItems(plan) {
         return PLANS[plan].items.map(function (it, i) {
@@ -500,6 +542,32 @@
             }
         });
     });
+
+    // ---- Back-issue pop-up: shown once per session on the first gift click ----
+    // QA hook: ?show=upsell-gift opens it on load.
+    (function () {
+        var overlay = document.getElementById('upsell-gift');
+        var key = PAGE + '_upsell-gift';
+        function track(ev, extra) { if (typeof posthog !== 'undefined') posthog.capture(ev, Object.assign({ page: PAGE }, extra)); }
+        function seen() { try { return sessionStorage.getItem(key); } catch (e) { return null; } }
+        function mark() { try { sessionStorage.setItem(key, '1'); } catch (e) {} }
+        document.addEventListener('click', function (e) {
+            var a = e.target.closest('[data-plan="gift"]');
+            if (!a || a.hasAttribute('data-upsell-continue') || seen()) return;
+            e.preventDefault();
+            e.stopPropagation();
+            mark();
+            overlay.classList.add('open');
+            track('giftlp_upsell_shown', { from: a.getAttribute('data-cta') });
+        }, true);
+        function closeIt() { overlay.classList.remove('open'); track('giftlp_upsell_dismissed', {}); }
+        overlay.querySelector('.upsell-close').addEventListener('click', closeIt);
+        overlay.addEventListener('click', function (e) { if (e.target === overlay) closeIt(); });
+        overlay.querySelector('.upsell-cta').addEventListener('click', function () { track('giftlp_upsell_accepted', {}); });
+        overlay.querySelector('.upsell-no').addEventListener('click', function () { track('giftlp_upsell_declined', {}); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') overlay.classList.remove('open'); });
+        if (new URLSearchParams(location.search).get('show') === 'upsell-gift') overlay.classList.add('open');
+    })();
 
     if (typeof posthog !== 'undefined') {
         posthog.capture('giftlp_page_viewed', { page: PAGE, referrer: document.referrer || 'direct' });
