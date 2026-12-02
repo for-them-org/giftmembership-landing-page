@@ -448,7 +448,7 @@
             <img src="cover-03.webp" alt="">
         </div>
         <p>They get four magazines and stickers to start, then the rest of their year shipped free every quarter.</p>
-        <a class="upsell-cta" href="#" data-cta="upsell-to-giftbundle" data-plan="giftbundle" data-upsell-continue="1">Add all three +$90 →</a>
+        <a class="upsell-cta" href="#" data-cta="upsell-to-giftbundle" data-plan="giftbundle" data-upsell-continue="1">Add all three +$80 →</a>
         <a class="upsell-no" href="#" data-cta="upsell-gift-continue" data-plan="gift" data-upsell-continue="1">Just the subscription, $115</a>
     </div>
 </div>
@@ -467,6 +467,7 @@
     var PAGE = 'gift_lp';
     var IDS = {
         gift: '55945929031846',           // GIFT A SUBSCRIPTION, $115 (product 15174733988006)
+        giftPlus: '58723409035430',       // Subscription + 3 back issues, $195 (one non-shipping line; back issues go to the recipient)
         issue00: '46416228581542',        // back issues, $30 each (no member price: the buyer is not the member)
         issue01: '46548050673830',
         issue03: '56688275914918'
@@ -475,7 +476,7 @@
     // (see memory `back-issue-bundle-surfaces`). The price in the pop-up button is typed by hand.
     var PLANS = {
         gift:       { items: [[IDS.gift]], value: 115, names: ['Gift a Subscription'] },
-        giftbundle: { items: [[IDS.gift], [IDS.issue00], [IDS.issue01], [IDS.issue03]], value: 205, names: ['Gift a Subscription', 'Autostraddle Print Issue #00', 'Autostraddle Print Issue #01', 'Autostraddle Print Issue #03'] }
+        giftbundle: { items: [[IDS.giftPlus]], value: 195, names: ['Gift a Subscription + 3 back issues'] }
     };
     function cartItems(plan) {
         return PLANS[plan].items.map(function (it, i) {
